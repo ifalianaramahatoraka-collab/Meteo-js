@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petite appli Meteo</title>
+    <link rel="stylesheet" href="style.css"></link>
+</head>
+<body>
+    <!-- Overlay de chargement -->
+    <div class="overlay">
+        <img src="img/chargement/circles.svg" alt="Chargement...">
+    </div>
+
+    <div class="container">
+        <h1>Application Météo</h1>
+
+        <!-- Tab navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="heure">Heure par heure</button>
+            <button class="tab-btn" data-tab="jour">Jour par jour</button>
+        </div>
+
+        <div class="bloc-logo-info">
+            <div class="bloc-logo">
+                <img type="svg" src="img/nuit/01n.svg" alt="logo" class="logo-meteo">
+            </div>
+
+            <div class="bloc-info">
+                <p class="temps">Couvert</p>
+                <p class="temperature">15°</p>
+                <p class="localisation">Tokyo</p>
+            </div>
+        </div>
+
+        <!-- Contenu de l'onglet "Heure par heure" -->
+        <div class="tab-content active" id="heure">
+            <div class="heure-bloc-prevision">
+                <div class="bloc-h">
+                    <p class="heure-nom-prevision"></p>
+                    <p class="heure-prevision-valeur"></p>
+                </div>
+                <div class="bloc-h">
+                    <p class="heure-nom-prevision"></p>
+                    <p class="heure-prevision-valeur"></p>
+                </div>
+                <div class="bloc-h">
+                    <p class="heure-nom-prevision"></p>
+                    <p class="heure-prevision-valeur"></p>
+                </div>
+                <div class="bloc-h">
+                    <p class="heure-nom-prevision"></p>
+                    <p class="heure-prevision-valeur"></p>
+                </div>
+                <div class="bloc-h">
+                    <p class="heure-nom-prevision"></p>
+                    <p class="heure-prevision-valeur"></p>
+                </div>
+                <div class="bloc-h">
+                    <p class="heure-nom-prevision"></p>
+                    <p class="heure-prevision-valeur"></p>
+                </div>
+                <div class="bloc-h">
+                    <p class="heure-nom-prevision"></p>
+                    <p class="heure-prevision-valeur"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenu de l'onglet "Jour par jour" -->
+        <div class="tab-content" id="jour">
+            <div class="jour-prevision-bloc">
+                <div class="bloc-j">
+                    <p class="jour-prevision-nom"></p>
+                    <p class="jour-prevision-temp"></p>
+                </div>
+                <div class="bloc-j">
+                    <p class="jour-prevision-nom"></p>
+                    <p class="jour-prevision-temp"></p>
+                </div>
+                <div class="bloc-j">
+                    <p class="jour-prevision-nom"></p>
+                    <p class="jour-prevision-temp"></p>
+                </div>
+                <div class="bloc-j">
+                    <p class="jour-prevision-nom"></p>
+                    <p class="jour-prevision-temp"></p>
+                </div>
+                <div class="bloc-j">
+                    <p class="jour-prevision-nom"></p>
+                    <p class="jour-prevision-temp"></p>
+                </div>
+                <div class="bloc-j">
+                    <p class="jour-prevision-nom"></p>
+                    <p class="jour-prevision-temp"></p>
+                </div>
+                <div class="bloc-j">
+                    <p class="jour-prevision-nom"></p>
+                    <p class="jour-prevision-temp"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+/* Style global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Conteneur principal */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 800px;
+    overflow: hidden;
+}
+
+/* Titre */
+h1 {
+    text-align: center;
+    padding: 20px;
+    font-size: 28px;
+    color: #333;
+    background: white;
+}
+
+/* Navigation par onglets */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+}
+
+.tab-btn {
+    padding: 12px 25px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.tab-btn:hover:not(.active) {
+    background: #e8e8e8;
+    transform: translateY(-2px);
+}
+
+/* Contenu des onglets */
+.tab-content {
+    display: none;
+    padding: 20px;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bloc logo et info météo */
+.bloc-logo-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+    flex-wrap: wrap;
+}
+
+.bloc-logo img {
+    width: 100px;
+    height: 100px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.bloc-info {
+    text-align: center;
+}
+
+.bloc-info .temps {
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 5px;
+    text-transform: capitalize;
+}
+
+.bloc-info .temperature {
+    font-size: 64px;
+    font-weight: bold;
+    color: #333;
+    line-height: 1;
+}
+
+.bloc-info .localisation {
+    font-size: 16px;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* Prévisions par heure */
+.heure-bloc-prevision {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding: 10px 5px;
+    scrollbar-width: thin;
+}
+
+.heure-bloc-prevision::-webkit-scrollbar {
+    height: 6px;
+}
+
+.heure-bloc-prevision::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 3px;
+}
+
+/* Prévisions par jour */
+.jour-prevision-bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Blocs heure et jour */
+.bloc-h,
+.bloc-j {
+    text-align: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    min-width: 80px;
+    transition: transform 0.3s ease;
+}
+
+.bloc-h:hover,
+.bloc-j:hover {
+    transform: scale(1.05);
+    background: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.bloc-h p,
+.bloc-j p {
+    margin: 5px 0;
+}
+
+.heure-nom-prevision,
+.jour-prevision-nom {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 14px;
+}
+
+.heure-prevision-valeur,
+.jour-prevision-temp {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Overlay de chargement */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.overlay img {
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.overlay p {
+    color: white;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+/* Animation de disparition */
+.disparition {
+    animation: fadeOut 0.5s forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Media Queries pour responsive */
+@media (max-width: 768px) {
+    .container {
+        border-radius: 15px;
+    }
+
+    h1 {
+        font-size: 22px;
+        padding: 15px;
+    }
+
+    .tabs {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .tab-btn {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+
+    .bloc-logo-info {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .bloc-logo img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .bloc-info .temperature {
+        font-size: 48px;
+    }
+
+    .bloc-info .temps {
+        font-size: 16px;
+    }
+
+    .heure-bloc-prevision {
+        gap: 10px;
+    }
+
+    .bloc-h, .bloc-j {
+        min-width: 70px;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+
+    .tabs {
+        flex-wrap: wrap;
+    }
+
+    .tab-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .bloc-logo-info {
+        padding: 15px;
+    }
+
+    .bloc-logo img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .bloc-info .temperature {
+        font-size: 36px;
+    }
+
+    .bloc-info .temps {
+        font-size: 14px;
+    }
+
+    .bloc-info .localisation {
+        font-size: 14px;
+    }
+
+    .tab-content {
+        padding: 15px 10px;
+    }
+
+    .bloc-h, .bloc-j {
+        min-width: 60px;
+        padding: 10px 8px;
+    }
+
+    .heure-nom-prevision, 
+    .jour-prevision-nom {
+        font-size: 12px;
+    }
+
+    .heure-prevision-valeur,
+    .jour-prevision-temp {
+        font-size: 14px;
+    }
+}
